@@ -1,3 +1,11 @@
+## Requirements and limitations
+
+- The script must run as root or `sudo`.
+- macOS 10.12.4 or greater is required for the reinstall workflows. 
+- macOS 10.13.4 is required for the erase-and-reinstall workflow.
+- The file system must be APFS.
+- Installers can only be obtained for macOS 10.13 and greater.
+
 ## Recommended method - installer package
 
 The easiest to maintain method of deploying the script is to install the latest package from the [Releases](https://github.com/grahampugh/erase-install/releases) page. The package contains the latest copies of `erase-install.sh` and the forked `installinstallmacos.py`, and will place them on the system in the `/Library/Management/erase-install` folder. Using the package ensures that you always have compatible versions of the two scripts and that they are placed in a folder with the correct permissions to operate properly.
