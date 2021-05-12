@@ -4,7 +4,7 @@ If an installer is already cached on the system, either in the working directory
 
 Installer applications in other locations will not be detected.
 
-## --move
+## --move
 
 If the `--move` parameter is used, the installer application is subsequently extracted from the sparseimage and placed in the `/Applications` folder.
 
