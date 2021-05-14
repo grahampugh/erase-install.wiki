@@ -14,6 +14,8 @@ The script is designed to interact with [`installinstallmacos.py`](https://githu
 
 The script has many options to suit a large variety of workflows, management tools and user experiences. Originally designed to work with Macs that are enrolled into Jamf Pro, it now has additional options for use with other management systems or no management systems at all.
 
+The dialog messages have been localised in English, German and Dutch. Please submit Pull Requests if you wish to supply other languages.
+
 Please use the menu to learn about how to install and deploy the script, as well as all the options for interacting with it.
 
 
