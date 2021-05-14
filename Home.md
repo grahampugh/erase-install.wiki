@@ -8,7 +8,7 @@ by Graham Pugh
 
 **It can be used to reinstall, upgrade or erase macOS.**
 
-![jamfhelper-erase](https://github.com/grahampugh/erase-install/blob/main/img/jamfhelper-erase.png)
+<img src="https://github.com/grahampugh/erase-install/raw/main/img/jamfhelper-erase.png" alt="jamfhelper-erase" width="100%"/>
 
 The script is designed to interact with [`installinstallmacos.py`](https://github.com/munki/macadmin-scripts), a script developed by Greg Neagle, in order to download a macOS Installer application directly from Apple to the client. However, to allow the two scripts to operate better together, a forked version of `installinstallmacos.py` is used (see [grahampugh/macadmin-scripts](https://github.com/grahampugh/macadmin-scripts). It is alternatively possible to use the `softwareupdate --fetch-full-installer` command that is built in to macOS since 10.15, though the default method is to date more reliable and more flexible.
 
