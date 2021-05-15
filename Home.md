@@ -10,7 +10,7 @@ by Graham Pugh
 
 <img src="https://github.com/grahampugh/erase-install/raw/main/img/jamfhelper-erase.png" alt="jamfhelper-erase" width="100%"/>
 
-The script is designed to interact with [`installinstallmacos.py`](https://github.com/munki/macadmin-scripts), a script developed by Greg Neagle, in order to download a macOS Installer application directly from Apple to the client. However, to allow the two scripts to operate better together, a forked version of `installinstallmacos.py` is used (see [grahampugh/macadmin-scripts](https://github.com/grahampugh/macadmin-scripts). It is alternatively possible to use the `softwareupdate --fetch-full-installer` command that is built in to macOS since 10.15, though the default method is to date more reliable and more flexible.
+The script is designed to interact with [`installinstallmacos.py`](https://github.com/munki/macadmin-scripts), a script developed by Greg Neagle, in order to download a macOS Installer application directly from Apple to the client. However, to allow the two scripts to operate better together, a forked version of `installinstallmacos.py` is used (see [grahampugh/macadmin-scripts](https://github.com/grahampugh/macadmin-scripts)). It is alternatively possible to use the `softwareupdate --fetch-full-installer` command that is built in to macOS since 10.15, though the default method is to date more reliable and more flexible.
 
 The script has many options to suit a large variety of workflows, management tools and user experiences. Originally designed to work with Macs that are enrolled into Jamf Pro, it now has additional options for use with other management systems or no management systems at all.
 
