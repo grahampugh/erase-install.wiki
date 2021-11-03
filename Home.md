@@ -6,7 +6,7 @@ by Graham Pugh
 
 `erase-install.sh` is a script to reinstall macOS directly from the system volume using `startosinstall`, which is built into macOS installer applications since version 10.12.4. The `eraseinstall` option was added with macOS 10.13.4.
 
-**It can be used to reinstall, upgrade or erase macOS.**
+**It can be used to download macOS full installers, and to reinstall, upgrade or erase macOS.**
 
 <img src="https://github.com/grahampugh/erase-install/raw/main/img/jamfhelper-erase.png" alt="jamfhelper-erase" width="100%"/>
 
