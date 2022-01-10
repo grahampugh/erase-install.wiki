@@ -22,3 +22,35 @@ Downloads using the default method are not stored in Content Caching. I've had o
 This is a legacy of the very first version of this script, which I released to take advantage of the then brand new `--eraseinstall` option of `startosinstall`, and combine it with `installinstallmacos.py`. The functionality of the script has grown considerably since then, particularly in relation to using it for upgrading macOS. Unfortunately the script is now too well known to change the name. 
 
 If it overly concerns you, you can of course change the name yourself. I have written the script so that the logs and output will show whatever the name of the script is.
+
+## How does this script compare to other tools out there?
+
+I'm aware of a few other tools and scripts that do a similar job to this script, so I'll cover them here:
+
+### installinstallmacos.py
+
+`erase-install.sh` is essentially a wrapper script on top of Greg Neagle's original [installinstallmacos.py](https://github.com/munki/macadmin-scripts/blob/main/installinstallmacos.py) script. I had to create a fork of the original so that I could automate its use, and do checks for validity of the chosen installer on the system that is running the script. My version of `installinstallmacos.py` remains a fork of the original, and I continue merge in upstream changes.
+
+### softwareupdate --fetch-full-installer
+
+`erase-install.sh` can be run with the `--fetch-full-installer` option, in which case it will use macOS' built-in `softwareupdate --fetch-full-installer` function.
+
+### fetch-installer-pkg
+
+Armin Briegel's [fetch-installer-pkg](https://github.com/scriptingosx/fetch-installer-pkg) is a variant of Greg Neagle's `installinstallmacos.py`, designed to obtain an installer package rather than an installer app. It works for macOS 11 and newer. I have incorporated Armin's code into my fork of `installinstallmacos.py`, which is implemented by using the `--pkg` option of `erase-install.sh` (or of my fork of `installinstallmacos.py`).
+
+### DownloadFullInstaller
+
+Armin Briegel's [DownloadFullInstaller](https://github.com/scriptingosx/DownloadFullInstaller) application is a Swift-based implementation of his `fetch-installer-pkg` script. As such, it is just a GUI method of obtaining the installer and cannot be used as part of an automation workflow.
+
+### getmacosipsws.py
+
+Greg Neagle's [getmacosipsws.py](https://github.com/munki/macadmin-scripts/blob/main/getmacosipsws.py) can be used to get IPSW files for use with Apple Configurator 2, in order to reinstall macOS on Apple Silicon Mac computers using DFU mode. DFU-mode restores are a very fast method of reinstalling macOS, including the ability to downgrade macOS. There is no "single-click" workflow for reinstallation using these files, however. 
+
+### Mist
+
+Nindi Gill's [Mist](https://github.com/ninxsoft/Mist) is a Swift-based command line tool for obtaining installers. This is another tool that uses the same software catalogs as `installinstallmacos.py` and `fetch-installer-pkg`, and can download either the installer app, pkg, or IPSW file, depending on the options used. The tool could be built into a full automation workflow in the same way that my fork of `installinstallmacos.py` can, but as yet I have not felt it necessary to add this function to `erase-install.sh` because it does exactly the same as my fork of `installinstallmacos.py` (albeit with a nicer UI).
+
+### macOSUpgrade.sh
+
+[macOSUpgrade.sh](https://github.com/kc9wwh/macOSUpgrade) from kc9wwh is a script that provides a similar workflow to `erase-install.sh`, but unlike `erase-install` it requires you to manually provide the installer before running the script. I have attempted to include all the options that `macOSUpgrade` has into `erase-install.sh`, such as disk space checks and a "confirm" option. Additionally, I do not believe that `macOSUpgrade` has yet been updated so that it will work on Apple Silicon Mac computers. If you have found a feature in `macOSUpgrade` that you like and is not present in `erase-install.sh`, let me know and I'll consider adding it.
