@@ -29,15 +29,19 @@ I'm aware of a few other tools and scripts that do a similar job to this script,
 
 ### installinstallmacos.py
 
-`erase-install.sh` is essentially a wrapper script on top of Greg Neagle's original [installinstallmacos.py](https://github.com/munki/macadmin-scripts/blob/main/installinstallmacos.py) script. I had to create a fork of the original so that I could automate its use, and do checks for validity of the chosen installer on the system that is running the script. My version of `installinstallmacos.py` remains a fork of the original, and I continue merge in upstream changes.
+`installinstallmacos.py` is a script for downloading macOS installers. `erase-install.sh` is essentially a wrapper script on top of Greg Neagle's original [installinstallmacos.py](https://github.com/munki/macadmin-scripts/blob/main/installinstallmacos.py) script, allowing you to select an installer automatically and then proceed to use it to upgrade or reinstall your Mac. 
+
+I had to create a fork of the original so that I could automate its use, and do checks for validity of the chosen installer on the system that is running the script. My version of `installinstallmacos.py` remains a fork of the original, and I continue merge in upstream changes.
 
 ### softwareupdate --fetch-full-installer
 
-`erase-install.sh` can be run with the `--fetch-full-installer` option, in which case it will use macOS' built-in `softwareupdate --fetch-full-installer` function.
+`erase-install.sh` can be run with the `--fetch-full-installer` option, in which case it will use macOS' built-in `softwareupdate --fetch-full-installer` function to obtain the installer, and then optionally use it to upgrade or erase and reinstall your Mac.
 
 ### fetch-installer-pkg
 
-Armin Briegel's [fetch-installer-pkg](https://github.com/scriptingosx/fetch-installer-pkg) is a variant of Greg Neagle's `installinstallmacos.py`, designed to obtain an installer package rather than an installer app. It works for macOS 11 and newer. I have incorporated Armin's code into my fork of `installinstallmacos.py`, which is implemented by using the `--pkg` option of `erase-install.sh` (or of my fork of `installinstallmacos.py`).
+Armin Briegel's [fetch-installer-pkg](https://github.com/scriptingosx/fetch-installer-pkg) is a variant of Greg Neagle's `installinstallmacos.py`, designed to obtain an installer package rather than an installer app. It works for macOS 11 and newer. 
+
+I have incorporated Armin's code into my fork of `installinstallmacos.py`, which is implemented by using the `--pkg` option of `erase-install.sh` (or of my fork of `installinstallmacos.py`). So you can use the downloaded package to then optionally upgrade or erase and reinstall your Mac.
 
 ### DownloadFullInstaller
 
@@ -49,8 +53,12 @@ Greg Neagle's [getmacosipsws.py](https://github.com/munki/macadmin-scripts/blob/
 
 ### Mist
 
-Nindi Gill's [Mist](https://github.com/ninxsoft/Mist) is a Swift-based command line tool for obtaining installers. This is another tool that uses the same software catalogs as `installinstallmacos.py` and `fetch-installer-pkg`, and can download either the installer app, pkg, or IPSW file, depending on the options used. The tool could be built into a full automation workflow in the same way that my fork of `installinstallmacos.py` can, but as yet I have not felt it necessary to add this function to `erase-install.sh` because it does exactly the same as my fork of `installinstallmacos.py` (albeit with a nicer UI).
+Nindi Gill's [Mist](https://github.com/ninxsoft/Mist) is a Swift-based command line tool for obtaining installers. This is another tool that uses the same software catalogs as `installinstallmacos.py` and `fetch-installer-pkg`, and can download either the installer app, pkg, or IPSW file, depending on the options used. The tool could be built into a full automation workflow in the same way that my fork of `installinstallmacos.py` can, but as yet I have not felt it necessary to add the option to incorporate `Mist` into `erase-install.sh`, because it does exactly the same as my fork of `installinstallmacos.py` (albeit with a nicer UI).
 
 ### macOSUpgrade.sh
 
-[macOSUpgrade.sh](https://github.com/kc9wwh/macOSUpgrade) from kc9wwh is a script that provides a similar workflow to `erase-install.sh`, but unlike `erase-install` it requires you to manually provide the installer before running the script. I have attempted to include all the options that `macOSUpgrade` has into `erase-install.sh`, such as disk space checks and a "confirm" option. Additionally, I do not believe that `macOSUpgrade` has yet been updated so that it will work on Apple Silicon Mac computers. If you have found a feature in `macOSUpgrade` that you like and is not present in `erase-install.sh`, let me know and I'll consider adding it.
+[macOSUpgrade.sh](https://github.com/kc9wwh/macOSUpgrade) is a script that provides similar workflows to the upgrade and erase-install options of `erase-install.sh`, but it does not include any functionality for obtaining the installer in the first place. 
+
+I have attempted to include all the options that `macOSUpgrade` has into `erase-install.sh`, such as disk space checks and a "confirm" option. Additionally, I do not believe that `macOSUpgrade` has yet been updated so that it will work on Apple Silicon Mac computers. 
+
+If you have found a feature in `macOSUpgrade` that you like and is not present in `erase-install.sh`, let me know and I'll consider adding it.
