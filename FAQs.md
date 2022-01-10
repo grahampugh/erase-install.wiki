@@ -23,7 +23,7 @@ This is a legacy of the very first version of this script, which I released to t
 
 If it overly concerns you, you can of course change the name yourself. I have written the script so that the logs and output will show whatever the name of the script is.
 
-## How does this script compare to other tools out there?
+## How does this script compare to other tools out there?
 
 I'm aware of a few other tools and scripts that do a similar job to this script, so I'll cover them here:
 
