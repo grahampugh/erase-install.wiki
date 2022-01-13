@@ -62,3 +62,9 @@ Nindi Gill's [Mist](https://github.com/ninxsoft/Mist) is a Swift-based command l
 I have attempted to include all the options that `macOSUpgrade` has into `erase-install.sh`, such as disk space checks and a "confirm" option. Additionally, I do not believe that `macOSUpgrade` has yet been updated so that it will work on Apple Silicon Mac computers. 
 
 If you have found a feature in `macOSUpgrade` that you like and is not present in `erase-install.sh`, let me know and I'll consider adding it.
+
+## In Jamf Pro, the policy logs show as pending after the upgrade has finished - why?
+
+The policy can never finish, because the `startosinstall` command is a part of the script, but it restarts the computer itself. So the policy never completes. 
+
+To ensure that the new OS is logged to Jamf, I recommend setting an Update Inventory policy to run at startup.
