@@ -1,5 +1,15 @@
 I'll try to assemble some of the most common questions relating to this tool here.
 
+## Where are the logs?
+
+The script outputs to stdout. Everything is also outputted to `/Library/Management/erase-install/erase-install.log`. This file is of course removed if you are running the `--erase` workflow. It is also cleared if you use the `--cleanup-after-use` option.
+
+## How do I find out all the available options?
+
+I've tried to make the help page as complete as I can:
+
+`/Library/Management/erase-install/erase-install.sh --help`
+
 ## Why is the installer not downloading?
 
 This tool requires a good network connection since you are downloading a full macOS installer which are over 10 GB in size. Poor Internet connection with interruptions may result in failure. This is generally visible in the output of `curl`. For example, if you see something like the following in your output or the log, then your connection to Apple's Software Update servers has failed during the download:
