@@ -1,5 +1,9 @@
 I'll try to assemble some of the most common questions relating to this tool here.
 
+## Is it possible to downgrade macOS using this script?
+
+No. Apple does not provide an in-place downgrade option that can be run from the system. You have to use an external bootable installer, internet recovery, or DFU mode on Apple Silicon Mac to achieve this.
+
 ## Where are the logs?
 
 The script outputs to stdout. Everything is also outputted to `/Library/Management/erase-install/erase-install.log`. This file is of course removed if you are running the `--erase` workflow. It is also cleared if you use the `--cleanup-after-use` option.
