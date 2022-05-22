@@ -4,6 +4,18 @@ I'll try to assemble some of the most common questions relating to this tool her
 
 No. Apple does not provide an in-place downgrade option that can be run from the system. You have to use an external bootable installer, internet recovery, or DFU mode on Apple Silicon Mac to achieve this.
 
+## Why is the latest macOS installer not available?
+
+A common question goes something like:
+
+> 11.6.6 was just released. I want to upgrade a Mac running 10.14.6 to 11.6.6. But when I run `erase-install.sh --reinstall --os 11` the Mac is upgraded to 11.6.1. I also tried `erase-install.sh --reinstall --version 11.6.6` but still did not get 11.6.1. Why not?
+
+Apple publish different software catalogs for different system OS versions. For example, Mojave has a different catalog to Catalina. Not all releases are published to all catalogs. We don't know why Apple omit some installers from some catalogs. However, it may be that they don't publish them because they have not tested the upgrade from that system OS version. 
+
+You can check which installers are available on the system you are running by running `erase-install.sh --list`. This will show you the installers available in the default catalog for that OS version, and also which are compatible with your current system.
+
+If you want to try to obtain an installer not available in the default catalog for a particular version, you can override it with the `--catalog` option. For example, `erase-install.sh --reinstall --os 11 --catalog 11` would get the latest available macOS 11 installer from the default Big Sur catalog. You can of course check which installers are available in that catalog with `erase-install.sh --list --catalog 11`. I would advise that you test out this workflow on a test system before rolling this out to end user computers, because we have seen installers that will download but won't successfully install on the older OSs. 
+
 ## Where are the logs?
 
 The script outputs to stdout. Everything is also outputted to `/Library/Management/erase-install/erase-install.log`. This file is of course removed if you are running the `--erase` workflow. It is also cleared if you use the `--cleanup-after-use` option.
