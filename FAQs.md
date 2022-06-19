@@ -37,7 +37,17 @@ Could not replicate https://swcdn.apple.com/content/downloads/06/34/002-42435-A_
 
 ## The installer downloads but then something fails. Why?
 
-Also, are you running any security software? There have been reports that tools such as CrowdStrike and Microsoft Defender are blocking the construction of the installer from the downloaded components. If this happens, you could try the `--fetch-full-installer` option which uses Apple's `softwareupdate` command to obtain the installer.
+Are you running any security software? There have been reports that tools such as CrowdStrike and Microsoft Defender are blocking the construction of the installer from the downloaded components. If this happens, you could try the `--fetch-full-installer` option which uses Apple's `softwareupdate` command to obtain the installer.
+
+Some users have also seen the following error during the run of the `startosinstall` command on Apple Silicon Mac:
+
+```
+Requested user is not an administrator. Allow the user to administer this computer in System Preferences to continue.
+```
+
+From what we can tell, this occurs when the account being used has not been made an admin in a way that is satisfactory to `startosinstall`. We are not 100% clear on what `startosinstall` expects, but for example, it is not enough to create an account with the PrimaryGroupID of 80 to make it a local admin. The account must still have the `admin` group added to it, e.g. `dseditgroup -o edit -a <username> -t user admin`. Accounts that were elevated to admin using a Jamf Policy or Privileges.app may also fail, though I have not seen any evidence of the latter lately. 
+
+Please note that the specified account **does not need to be an admin**. For the `--reinstall` option, the account just needs to be a Volume Owner, and for the `--erase` option we elevate the account to admin to make it work.
 
 ## Can Content Caching help obtain the installer faster?
 
