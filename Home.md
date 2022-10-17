@@ -8,7 +8,7 @@ by Graham Pugh
 
 **The script can be used to download macOS full installers, and to reinstall, upgrade or erase macOS.**
 
-**Note:Version 27.x is the last feature release of this script that works on macOS Catalina and below.** Version 28.0+ of this script uses Bart Reardon's [swiftDialog](https://github.com/bartreardon/swiftDialog) for notifications and messages, which requires macOS Big Sur 11.0 or newer.
+**Note: Version 27.x is the last feature release of this script that works on macOS Catalina and below.** Version 28.0+ of this script uses Bart Reardon's [swiftDialog](https://github.com/bartreardon/swiftDialog) for notifications and messages, which requires macOS Big Sur 11.0 or newer.
 
 <img src="https://github.com/grahampugh/erase-install/raw/main/img/depnotify-erase-fs.png" alt="depnotify-erase" width="70%"/> 
 
