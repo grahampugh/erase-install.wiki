@@ -20,7 +20,7 @@ The script has many options to suit a large variety of workflows, management too
 sudo /path/to/erase-install.sh --reinstall --os=11
 ```
 
-The dialog messages have been localised in English, German and Dutch. Please submit Pull Requests if you wish to supply other languages.
+The dialog messages have been localised in English, German, Franch and Dutch. Please submit Pull Requests if you wish to supply other languages.
 
 **Please use the Wiki's menu to learn about how to install and deploy the script, as well as all the options for interacting with it.**
 
