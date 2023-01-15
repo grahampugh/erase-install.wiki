@@ -4,7 +4,7 @@ I'll try to assemble some of the most common questions relating to this tool her
 
 No. Apple does not provide an in-place downgrade option that can be run from the system. You have to use an external bootable installer, internet recovery, or DFU mode on Apple Silicon Mac to achieve this.
 
-## Why is the latest macOS installer not available?
+## Why is the latest macOS installer not available (using erase-install 27 or less)?
 
 A common question goes something like:
 
@@ -18,7 +18,7 @@ If you want to try to obtain an installer not available in the default catalog f
 
 ## Where are the logs?
 
-The script outputs to stdout. Everything is also outputted to `/Library/Management/erase-install/erase-install.log`. This file is of course removed if you are running the `--erase` workflow. It is also cleared if you use the `--cleanup-after-use` option.
+The script outputs to stdout. Everything is also outputted to `/Library/Management/erase-install/log/erase-install.log`. This file is of course removed if you are running the `--erase` workflow. It is also cleared if you use the `--cleanup-after-use` option.
 
 ## How do I find out all the available options?
 
@@ -59,15 +59,19 @@ This is a legacy of the very first version of this script, which I released to t
 
 If it overly concerns you, you can of course change the name yourself. I have written the script so that the logs and output will show whatever the name of the script is.
 
+## In Jamf Pro, the policy logs show as pending after the upgrade has finished - why?
+
+The policy can never finish, because the `startosinstall` command is a part of the script, but it restarts the computer itself. So the policy never completes. 
+
+To ensure that the new OS is logged to Jamf, I recommend setting an Update Inventory policy to run at startup. 
+
 ## How does this script compare to other tools out there?
 
 I'm aware of a few other tools and scripts that do a similar job to this script, so I'll cover them here:
 
 ### installinstallmacos.py
 
-`installinstallmacos.py` is a script for downloading macOS installers. `erase-install.sh` is essentially a wrapper script on top of Greg Neagle's original [installinstallmacos.py](https://github.com/munki/macadmin-scripts/blob/main/installinstallmacos.py) script, allowing you to select an installer automatically and then proceed to use it to upgrade or reinstall your Mac. 
-
-I had to create a fork of the original so that I could automate its use, and do checks for validity of the chosen installer on the system that is running the script. My version of `installinstallmacos.py` remains a fork of the original, and I continue merge in upstream changes.
+`installinstallmacos.py` is a script for downloading macOS installers. It does not have a non-interactive mode, nor does it check for compatibility with your current system.
 
 ### softwareupdate --fetch-full-installer
 
@@ -75,9 +79,7 @@ I had to create a fork of the original so that I could automate its use, and do 
 
 ### fetch-installer-pkg
 
-Armin Briegel's [fetch-installer-pkg](https://github.com/scriptingosx/fetch-installer-pkg) is a variant of Greg Neagle's `installinstallmacos.py`, designed to obtain an installer package rather than an installer app. It works for macOS 11 and newer. 
-
-I have incorporated Armin's code into my fork of `installinstallmacos.py`, which is implemented by using the `--pkg` option of `erase-install.sh` (or of my fork of `installinstallmacos.py`). So you can use the downloaded package to then optionally upgrade or erase and reinstall your Mac.
+Armin Briegel's [fetch-installer-pkg](https://github.com/scriptingosx/fetch-installer-pkg) is a variant of Greg Neagle's `installinstallmacos.py`, designed to obtain an installer package rather than an installer app. It works for macOS 11 and newer. As with `installinstallmacos.py`, it does not have a non-interactive mode, nor does it check for compatibility with your current system.
 
 ### DownloadFullInstaller
 
@@ -87,9 +89,9 @@ Armin Briegel's [DownloadFullInstaller](https://github.com/scriptingosx/Download
 
 Greg Neagle's [getmacosipsws.py](https://github.com/munki/macadmin-scripts/blob/main/getmacosipsws.py) can be used to get IPSW files for use with Apple Configurator 2, in order to reinstall macOS on Apple Silicon Mac computers using DFU mode. DFU-mode restores are a very fast method of reinstalling macOS, including the ability to downgrade macOS. There is no "single-click" workflow for reinstallation using these files, however. 
 
-### Mist
+### Mist and mist-cli
 
-Nindi Gill's [Mist](https://github.com/ninxsoft/Mist) is a Swift-based command line tool for obtaining installers. This is another tool that uses the same software catalogs as `installinstallmacos.py` and `fetch-installer-pkg`, and can download either the installer app, pkg, or IPSW file, depending on the options used. The tool could be built into a full automation workflow in the same way that my fork of `installinstallmacos.py` can, but as yet I have not felt it necessary to add the option to incorporate `Mist` into `erase-install.sh`, because it does exactly the same as my fork of `installinstallmacos.py` (albeit with a nicer UI).
+Nindi Gill's [Mist](https://github.com/ninxsoft/Mist) is a Swift-based application for obtaining installers. This is another tool that uses the same software catalogs as `installinstallmacos.py` and `fetch-installer-pkg`, and can download either the installer app, pkg, or IPSW file, depending on the options used. [mist-cli](https://github.com/ninxsoft/mist-cli) is a command-line version. `erase-install.sh` version 28 and newer uses `mist-cli` as its back-end for downloading installers.
 
 ### macOSUpgrade.sh
 
@@ -99,8 +101,3 @@ I have attempted to include all the options that `macOSUpgrade` has into `erase-
 
 If you have found a feature in `macOSUpgrade` that you like and is not present in `erase-install.sh`, let me know and I'll consider adding it.
 
-## In Jamf Pro, the policy logs show as pending after the upgrade has finished - why?
-
-The policy can never finish, because the `startosinstall` command is a part of the script, but it restarts the computer itself. So the policy never completes. 
-
-To ensure that the new OS is logged to Jamf, I recommend setting an Update Inventory policy to run at startup.
