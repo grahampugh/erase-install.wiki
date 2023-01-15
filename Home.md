@@ -8,31 +8,28 @@ by Graham Pugh
 
 **The script can be used to download macOS full installers, and to reinstall, upgrade or erase macOS.**
 
-**Note: Version 27.x is the last feature release of this script that works on macOS Catalina and below.** Version 28.0+ of this script uses Bart Reardon's [swiftDialog](https://github.com/bartreardon/swiftDialog) for notifications and messages, which requires macOS Big Sur 11.0 or newer.
+## Which version is for you?
 
-<img src="https://github.com/grahampugh/erase-install/raw/main/img/depnotify-erase-fs.png" alt="depnotify-erase" width="70%"/> 
+Version 28 brings many changes to erase-install.sh. Gone is the reliance on python to run `installinstallmacos.py`, instead we now use Nindi Gill's [mist-cli](https://github.com/ninxsoft/mist-cli). Also gone is the use of `osascript`, `jamfHelper` or `DEPNotify` for notifications and messages, in favour of Bart Reardon's [swiftDialog](https://github.com/bartreardon/swiftDialog). 
 
-_Full screen message using DEPNotify_
+Since swiftDialog requires macOS Big Sur 11.0 or newer, and `mist` requires macOS 10.15 or newer, version 28 and above of `erase-install.sh` has a minimum requirement of macOS 11.
 
-<img src="https://github.com/grahampugh/erase-install/raw/main/img/jamfhelper-erase.png" alt="jamfhelper-erase" width="70%"/> 
+If you are still relying on erase-install.sh to get clients that are running older versions of macOS into a supported state, you should continue to use version 27.x. I will continue to support 27.x until macOS 14 is released, though no new features will be considered.
 
-_Full screen message using jamfHelper_
+## Features
 
-The script (up to version 27.x) is designed to interact with [`installinstallmacos.py`](https://github.com/munki/macadmin-scripts), a script developed by Greg Neagle, in order to download a macOS Installer application directly from Apple to the client. However, to allow the two scripts to operate better together, a forked version of `installinstallmacos.py` is used (see [grahampugh/macadmin-scripts](https://github.com/grahampugh/macadmin-scripts)). It is alternatively possible to use the `softwareupdate --fetch-full-installer` command that is built in to macOS since 10.15, though the default method is to date more reliable and more flexible.
-
-Version 28.0+ of this script uses Nindi Gill's [mist-cli](https://github.com/ninxsoft/mist-cli) instead of `installinstallmacos.py`.
-
-Originally designed to work with Macs that are enrolled into Jamf Pro, it now has additional options for use with other management systems or no management systems at all. It can work with the DEPNotify application to provide notifications to the user as downloads and installations progress. Version 28.0+ no longer has jamfHelper as an option, so is suitable for any management solution.
+Originally designed to work with Macs that are enrolled into Jamf Pro, it is now suitable for use with other management systems or no management systems at all. It works with the swiftDialog application to provide notifications to the user as downloads and installations progress.
 
 The script has many options to suit a large variety of workflows, management tools and user experiences. Options are supplied as command line arguments. For example, if you wish to use the script to download the latest macOS Big Sur installer and use it to upgrade the system in a single step, you would use the following command:
 
 ```
-sudo /path/to/erase-install.sh --reinstall --os=11
+sudo /path/to/erase-install.sh --reinstall --os 11
 ```
 
-The dialog messages have been localised in English, German, French and Dutch. Please submit Pull Requests if you wish to supply other languages.
+The dialog messages have been localised in English, German, French, Dutch and Spanish. Please submit Pull Requests if you wish to supply other languages.
 
 **Please use the Wiki's menu to learn about how to install and deploy the script, as well as all the options for interacting with it.**
 
+**Note:** The "Legacy" sections of the wiki refer to erase-install.sh version 27.x.
 
 
