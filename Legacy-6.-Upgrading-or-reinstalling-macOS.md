@@ -70,6 +70,10 @@ There are various additional parameters that can customise the reinstall workflo
 
 You can specify a specific OS, version or Build ID to download using the `--os`, `--version` or `--build` parameters. You can keep to the same OS as the current system using the `--sameos` parameter. You can keep to the same Build ID using the `--samebuild` parameter. See the section on downloading a specific version for more details of how these parameters work.
 
+### --rebootdelay
+
+Recent versions of macOS have a long preparation phase followed by a short post-restart phase when reinstalling/upgrading. You can minimise the disruption to a user by allowing them to continue to work during the preparation phase. To do this, use the `--rebootdelay` option to allow a period of time after the preparation has completed for the user to save their work. If you specify a reboot delay of more than 10 seconds, the dialog window during the preparation phase is not full screen. A new dialog is shown when the preparation is complete.
+
 ### --cleanup-after-use
 
 If the `--cleanup-after-use` option is used, the script cleans up after itself after an upgrade/reinstallation is made. This is achieved by setting a LaunchDaemon that wipes erase-install's working directory upon startup.
