@@ -4,6 +4,14 @@ I'll try to assemble some of the most common questions relating to this tool her
 
 No. Apple does not provide an in-place downgrade option that can be run from the system. You have to use an external bootable installer, internet recovery, or DFU mode on Apple Silicon Mac to achieve this.
 
+## How do I find out all the possible arguments that can be used with erase-install?
+
+Run the script with `--help` to see all options.
+
+```
+/Library/Management/erase-install/erase-install.sh --help
+```
+
 ## Why is the latest macOS installer not available (using erase-install 27 or less)?
 
 A common question goes something like:
