@@ -77,6 +77,10 @@ To ensure that the new OS is logged to Jamf, I recommend setting an Update Inven
 
 I'm aware of a few other tools and scripts that do a similar job to this script, so I'll cover them here:
 
+### S.U.P.E.R.M.A.N.
+
+[S.U.P.E.R.M.A.N.](https://github.com/Macjutsu/super) or `super` is a tool for updating or upgrading macOS. It can use MDM commands to issue software updates when linked to your MDM provider (primarily Jamf) using an API account, or it can attempt to use the `softwareupdate` command if MDM is not available. As with erase-install, it can also use `mist-cli` as a fallback to upgrade a machine if MDM or delta updates are not available. So it can do everything that erase-install can do (except erasing a Mac) and more, since erase-install only deals with full installer apps, but does require more work to setup.
+
 ### installinstallmacos.py
 
 `installinstallmacos.py` is a script for downloading macOS installers. It does not have a non-interactive mode, nor does it check for compatibility with your current system.
