@@ -28,6 +28,8 @@ If you want to try to obtain an installer not available in the default catalog f
 
 The script outputs to stdout. Everything is also outputted to `/Library/Management/erase-install/log/erase-install.log`. This file is of course removed if you are running the `--erase` workflow. It is also cleared if you use the `--cleanup-after-use` option.
 
+Additionally, for the preparation phase, you may get informative log output in `/var/log/install.log`. Look for the `osinstallersetupd` label. This is the log output from `startosinstall`.
+
 ## How do I find out all the available options?
 
 I've tried to make the help page as complete as I can:
